@@ -16,6 +16,7 @@ html { background: var(--mist); color: var(--bark); -webkit-text-size-adjust: 10
 body { margin: 0; font: 400 1.0625rem/1.55 var(--body); }
 h1, h2, p, figure { margin: 0; }
 h1, h2 { font-family: var(--display); font-weight: 600; line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.375rem, 5vw, 4rem); }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }

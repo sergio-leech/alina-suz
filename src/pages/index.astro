@@ -2,11 +2,19 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Reasons from '../components/Reasons.astro';
+import Formats from '../components/Formats.astro';
+import Painting from '../components/Painting.astro';
 import logo from '../../assets/logos/logo-script-arc.png';
 ---
 <Base>
   <main>
     <Hero />
+    <About />
+    <Reasons />
+    <Formats />
+    <Painting />
     <section class="soon" id="zapys">
       <Image src={logo} alt="Alina Suz, psychologist" width={268} densities={[1, 2]} format="png" />
       <div>
@@ -19,7 +27,6 @@ import logo from '../../assets/logos/logo-script-arc.png';
 
 <style>
   .soon { position: relative; background: var(--cotton); padding: 72px var(--gutter) 88px; display: grid; gap: 40px; }
-  h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
   p { margin-top: 14px; }
   @media (min-width: 900px) { .soon { grid-template-columns: 5fr 6fr; align-items: center; padding-block: 120px; } }
 </style>

@@ -22,5 +22,7 @@ dist/
 .env.*
 .playwright-mcp/
 
-# Портрети: додати в git лише після згоди Аліни на публікацію
-assets/photos/
+# Портрети: у git лише ті, що стоять на сайті
+assets/photos/*
+!assets/photos/portrait-02-glasses-gallery.webp
+!assets/photos/portrait-07-loose-hair.webp

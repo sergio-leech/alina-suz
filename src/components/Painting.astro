@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import painting from '../../assets/painting/painting-full.webp';
+---
+<section class="painting" id="kartyna">
+  <div class="detail">
+    <Picture src={painting} alt="Фрагмент картини: бавовняні коробочки, золотаве листя й підпис авторки" formats={['avif']} fallbackFormat="webp"
+      widths={[1000, 1500, 2169]} sizes="(min-width: 900px) 110vw, 190vw" quality={72} loading="lazy" />
+  </div>
+  <div class="text">
+    <h2>М’якість теж сила</h2>
+    <p>Картину на першому екрані намалювала я. Гілочка бавовни для мене про ніжність, турботу і красу простих речей.</p>
+    <p>Вона нагадує, що справжня сила може бути м’якою, а гармонія починається з турботи про себе.</p>
+    <button type="button" data-open-painting hidden>Роздивитися картину</button>
+  </div>
+</section>
+
+<style>
+  .painting { background: var(--bark); color: var(--cotton); }
+  /* Правий нижній кут картини, разом із підписом */
+  .detail { aspect-ratio: 1 / 1; overflow: hidden; position: relative; }
+  .detail :global(img) { position: absolute; right: 0; bottom: 0; width: 190%; max-width: none; height: auto; }
+  .text { padding: 48px var(--gutter) 84px; }
+  h2 { color: var(--gold-light); }
+  p { margin-top: 18px; max-width: 32em; }
+  h2 + p { margin-top: 26px; }
+  button { min-height: 54px; margin-top: 30px; padding: 0 28px; border: 1px solid var(--gold-light); border-radius: 2px; background: none; color: var(--cotton); font-weight: 550; cursor: pointer; }
+  button:active { background: var(--gold-text); }
+  button:focus-visible { outline-color: var(--cotton); box-shadow: none; }
+  @media (min-width: 900px) {
+    .painting { display: grid; grid-template-columns: 5fr 7fr; align-items: center; }
+    .detail { order: 2; aspect-ratio: 7 / 6; }
+    .detail :global(img) { width: 170%; }
+    .text { padding-block: 80px; padding-right: 56px; }
+  }
+</style>

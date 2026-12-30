@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/photos/portrait-07-loose-hair.webp';
+---
+<section class="about" id="pro-mene">
+  <div class="photo">
+    <Picture src={portrait} alt="Аліна Суздальська сидить за столом, підперши щоку рукою, і ледь усміхається" formats={['avif']} fallbackFormat="webp"
+      widths={[480, 768, 1024]} sizes="(min-width: 900px) 44vw, 100vw" quality={75} loading="lazy" />
+  </div>
+  <div class="text">
+    <h2>Без оцінок і&nbsp;у&nbsp;вашому темпі</h2>
+    <p class="lead">Я Аліна Суздальська, психолог і коуч з особистісного росту. Супроводжую людей у моменти, коли всередині багато напруги, сумнівів або відчуття, що «щось іде не так».</p>
+    <p>Поєдную психологічну глибину й коучингову дію: ми не лише розуміємо, чому саме так, а й вибудовуємо конкретні кроки до змін.</p>
+    <p>Тут немає тиску та «правильних відповідей», є ваша історія. Усе, що звучить на зустрічі, лишається між нами.</p>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--cotton); }
+  /* Кадр закінчується над столом: книжки з чужою назвою лишаються поза ним */
+  .photo { aspect-ratio: 1024 / 1100; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .text { padding: 44px var(--gutter) 80px; }
+  .text p { margin-top: 18px; max-width: 34em; }
+  .text .lead { margin-top: 26px; font-size: 1.25rem; line-height: 1.5; }
+  @media (min-width: 900px) {
+    .about { display: grid; grid-template-columns: 44vw 1fr; align-items: end; }
+    .text { padding: 120px var(--gutter) 88px clamp(48px, 6vw, 110px); }
+    .text .lead { font-size: 1.375rem; }
+  }
+</style>

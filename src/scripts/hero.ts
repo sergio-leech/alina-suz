@@ -43,7 +43,11 @@ const setZoom = (on: boolean) => {
   zoom.setAttribute('aria-pressed', String(on));
   zoom.setAttribute('aria-label', on ? 'Зменшити картину' : 'Наблизити картину');
 };
-open.addEventListener('click', () => { setZoom(false); viewer.showModal(); lenis?.stop(); });
+const show = () => { setZoom(false); viewer.showModal(); lenis?.stop(); };
+open.addEventListener('click', show);
+const more = $<HTMLButtonElement>('[data-open-painting]');
+more.hidden = false; // без JS кнопка не працює, тому її не видно
+more.addEventListener('click', show);
 $('[data-close]').addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => lenis?.start());
 pan.setAttribute('data-lenis-prevent', '');

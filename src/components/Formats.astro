@@ -1,0 +1,43 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/photos/portrait-02-glasses-gallery.webp';
+---
+<section class="formats" id="formaty">
+  <h2>Психолог чи коуч?</h2>
+  <div class="kinds">
+    <div>
+      <h3>Психологічна консультація</h3>
+      <p>Коли болить, тривожно або щось повторюється і хочеться зрозуміти чому. Шукаємо причину й внутрішню опору.</p>
+    </div>
+    <div>
+      <h3>Коучинг</h3>
+      <p>Коли опора є і хочеться рухатися до конкретної мети. Визначаємо цінності, пріоритети та реальні кроки.</p>
+    </div>
+    <p class="unsure">Не знаєте, що обрати? Розберемося на першій зустрічі.</p>
+  </div>
+  <div class="photo">
+    <Picture src={portrait} alt="Аліна Суздальська в окулярах і світлому жакеті, на обличчі смуги сонячного світла" formats={['avif']} fallbackFormat="webp"
+      widths={[480, 768, 1086]} sizes="(min-width: 900px) 40vw, 84vw" quality={75} loading="lazy" />
+  </div>
+</section>
+
+<style>
+  .formats { background: var(--mist); padding-top: 80px; }
+  h2, .kinds { margin-inline: var(--gutter); }
+  h3 { margin: 0; font: 600 1.875rem/1.1 var(--display); }
+  .kinds { display: grid; gap: 34px; margin-top: 36px; }
+  .kinds div p { margin-top: 10px; max-width: 32em; }
+  .unsure { padding-top: 24px; border-top: 1px solid var(--bark); }
+  .photo { margin: 52px 0 0 16vw; }
+  .photo :global(img) { width: 100%; height: auto; }
+  @media (min-width: 900px) {
+    .formats { display: grid; grid-template-columns: 1fr 40vw; grid-template-rows: auto 1fr; padding-top: 0; }
+    h2 { margin-top: 130px; }
+    .kinds { grid-column: 1; align-content: start; gap: 44px; margin-top: 52px; margin-bottom: 100px; }
+    h3 { font-size: 2.25rem; }
+    .kinds > :nth-child(2) { margin-left: clamp(0px, 7vw, 120px); }
+    .photo { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+    .photo :global(picture) { display: block; height: 100%; }
+    .photo :global(img) { height: 100%; object-fit: cover; object-position: 50% 20%; }
+  }
+</style>
