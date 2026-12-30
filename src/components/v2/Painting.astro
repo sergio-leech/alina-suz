@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import painting from '../../../assets/painting/painting-full.webp';
+import Curve from './Curve.astro';
+const alt = 'Картина Аліни: білі бавовняні коробочки на тонких золотавих гілках, сіро-блакитне тло';
+const slats = Array.from({ length: 12 });
+---
+<section class="painting" id="kartyna">
+  <div class="window" data-window>
+    <div class="stage">
+      <button class="work" type="button" data-open aria-label="Відкрити картину на весь екран">
+        <Picture src={painting} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[800, 1200, 2169]} sizes="(min-width: 900px) 60vw, 100vw" quality={74} loading="lazy" />
+      </button>
+      <h2>М’якість теж сила</h2>
+      <div class="blinds" aria-hidden="true">{slats.map(() => <i data-slat></i>)}</div>
+    </div>
+  </div>
+  <div class="text">
+    <p>Картину намалювала я. Гілочка бавовни для мене про ніжність, турботу і красу простих речей.</p>
+    <p>Вона нагадує, що справжня сила може бути м’якою, а гармонія починається з турботи про себе.</p>
+  </div>
+  <Curve color="--jacket" />
+</section>
+
+<dialog class="viewer" data-viewer aria-label="Картина на весь екран">
+  <button class="close" type="button" data-close>Закрити</button>
+  <div class="pan" data-lenis-prevent>
+    <Picture src={painting} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[1200, 2169]} sizes="220vw" loading="lazy" />
+  </div>
+</dialog>
+
+<style>
+  .painting { position: relative; background: var(--mist); padding-bottom: 130px; }
+  .stage { position: relative; overflow: hidden; padding: 64px 0 40px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+  .work { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .work:focus-visible { outline-offset: -6px; }
+  .work :global(img) { width: 100%; height: auto; }
+  h2 { padding: 0 var(--gutter); font-size: clamp(2.625rem, 6vw, 5.5rem); }
+  .text { padding: 0 var(--gutter); display: grid; gap: 18px; }
+  .text p { max-width: 32em; }
+
+  /* Жалюзі є лише тоді, коли працює анімація */
+  .blinds { display: none; }
+  :global(.motion) .window { height: 230vh; height: 230lvh; }
+  :global(.motion) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; padding: 0; }
+  :global(.motion) .blinds { position: absolute; inset: -1% 0; display: grid; grid-template-rows: repeat(12, 1fr); pointer-events: none; }
+  .blinds i { transform: scaleY(.86); background: linear-gradient(#F0E4D4, var(--sand) 30%, var(--jacket) 88%, #A98A6C); box-shadow: 0 5px 12px rgb(51 38 29 / .22); }
+
+  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--coffee); }
+  .pan { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; }
+  .pan :global(img) { height: 100dvh; width: auto; max-width: none; margin: auto; }
+  .close { position: fixed; z-index: 1; right: 16px; top: 16px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: var(--cotton); cursor: pointer; }
+
+  @media (min-width: 900px) {
+    .stage { flex-direction: row; align-items: center; justify-content: flex-start; gap: 0; }
+    .work { width: min(64vw, 104svh); flex: none; }
+    h2 { padding: 0 var(--gutter) 0 5vw; }
+    .painting { padding-bottom: 230px; }
+    .text { grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; font-size: 1.1875rem; }
+  }
+</style>

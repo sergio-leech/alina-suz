@@ -1,0 +1,13 @@
+---
+// Плавний край розділу. Колір — це колір НАСТУПНОГО розділу.
+interface Props { color: string; flip?: boolean }
+const { color, flip = false } = Astro.props;
+---
+<svg class:list={['curve', { flip }]} viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" style={`color: var(${color})`}>
+  <path fill="currentColor" d="M0 161V96C170 24 360 0 560 30c260 38 420 118 640 104 100-6 180-32 240-66v93Z" />
+</svg>
+
+<style>
+  .curve { position: absolute; left: 0; right: 0; bottom: -2px; z-index: 1; width: 100%; height: clamp(48px, 9vw, 130px); display: block; pointer-events: none; }
+  .flip { transform: scaleX(-1); }
+</style>

@@ -1,0 +1,39 @@
+---
+import '@fontsource/tenor-sans/index.css';
+import '@fontsource-variable/golos-text/index.css';
+import '../styles/v2.css';
+import { getImage } from 'astro:assets';
+import monogram from '../../assets/logos/logo-monogram-AS-clean.png';
+import Hero from '../components/v2/Hero.astro';
+import About from '../components/v2/About.astro';
+import Painting from '../components/v2/Painting.astro';
+import Rest from '../components/v2/Rest.astro';
+const icon = await getImage({ src: monogram, width: 96, height: 96, fit: 'cover', format: 'png' });
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Аліна Суздальська (Alina Suz): психолог і коуч, версія 2</title>
+    <meta name="description" content="Аліна Суздальська, психолог і коуч з особистісного росту." />
+    {/* Друга версія для порівняння: у пошук не потрапляє */}
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#33261D" />
+    <link rel="icon" type="image/png" href={icon.src} />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <main>
+      <Hero />
+      <About />
+      <Painting />
+      <Rest />
+    </main>
+    <script>
+      import '../scripts/v2';
+    </script>
+  </body>
+</html>
