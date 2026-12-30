@@ -25,4 +25,4 @@ dist/
 # Портрети: у git лише ті, що стоять на сайті
 assets/photos/*
 !assets/photos/portrait-02-glasses-gallery.webp
-!assets/photos/portrait-07-loose-hair.webp
+!assets/photos/portrait-05-bun-black-jacket.webp
