@@ -1,0 +1,22 @@
+:root {
+  --mist: #C3D0D4;
+  --mist-deep: #9FAFB3;
+  --slate: #4F6670;
+  --cotton: #FCF7F2;
+  --bark: #3E2A18;
+  --gold: #A9752E;
+  --gold-text: #8A5A1E;
+  --gold-light: #D9B27A;
+  --display: 'Cormorant Variable', Georgia, serif;
+  --body: 'Commissioner Variable', system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 80px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--mist); color: var(--bark); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--body); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--bark); outline-offset: 4px; box-shadow: 0 0 0 4px var(--cotton); }

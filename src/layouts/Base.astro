@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/cormorant/index.css';
+import '@fontsource-variable/commissioner/index.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import monogram from '../../assets/logos/logo-monogram-AS-clean.png';
+
+const title = 'Alina Suz: психолог і коуч з особистісного росту';
+const description = 'Alina Suz, психолог і коуч з особистісного росту. Відійти на крок і побачити себе цілою.';
+const icon = await getImage({ src: monogram, width: 96, height: 96, fit: 'cover', format: 'png' });
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* Прибрати на етапі 6, коли сайт буде готовий */}
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#C3D0D4" />
+    <link rel="icon" type="image/png" href={icon.src} />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body><slot /></body>
+</html>

@@ -1,0 +1,26 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Сайт
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.playwright-mcp/
+
+# Портрети: додати в git лише після згоди Аліни на публікацію
+assets/photos/
