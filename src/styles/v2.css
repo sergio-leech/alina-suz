@@ -29,3 +29,8 @@ button { font: inherit; color: inherit; }
 }
 .btn:active { border-radius: 6px 28px 28px 28px; }
 @media (hover: hover) { .btn:hover { border-radius: 6px 28px 28px 28px; } }
+
+/* Поки полотно вантажиться, зображення вже пастельне, тож нічого не блимає */
+.motion .tinted:not(.plain) img { filter: sepia(.75) saturate(.55) brightness(1.18) contrast(.8); }
+.tinted canvas { opacity: 0; transition: opacity .6s; }
+.tinted.ready canvas { opacity: 1; }

@@ -1,31 +1,32 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '../../../assets/photos/portrait-02-glasses-gallery.webp';
-import Curve from './Curve.astro';
 ---
 <section class="about" id="pro-mene">
   <div class="text">
     <h2>Без оцінок і&nbsp;у&nbsp;вашому темпі</h2>
-    <p class="lead">Я Аліна Суздальська, психолог і коуч з особистісного росту. Супроводжую людей у моменти, коли всередині багато напруги, сумнівів або відчуття, що «щось іде не так».</p>
-    <p>Поєдную психологічну глибину й коучингову дію: ми не лише розуміємо, чому саме так, а й вибудовуємо конкретні кроки до змін.</p>
+    <p class="lead">Я Аліна Суздальська, психолог і коуч з особистісного росту. Супроводжую людей у моменти, коли всередині багато напруги, сумнівів або відчуття, що «щось іде не&nbsp;так».</p>
+    <p>Поєдную психологічну глибину й коучингову дію: ми не лише розуміємо, чому саме так, а й вибудовуємо конкретні кроки до&nbsp;змін.</p>
     <p>Тут немає тиску та «правильних відповідей», є ваша історія. Усе, що звучить на зустрічі, лишається між нами.</p>
   </div>
-  <div class="photo">
+  <div class="photo tinted" data-bloom="image">
     <Picture src={portrait} alt="Аліна Суздальська в окулярах і світлому жакеті, на обличчі смуги сонячного світла" formats={['avif']} fallbackFormat="webp"
       widths={[480, 768, 1086]} sizes="(min-width: 900px) 44vw, 92vw" quality={75} loading="lazy" />
+    <canvas aria-hidden="true"></canvas>
+    <i class="seed" data-seed="0:flood:0"></i>
   </div>
-  <Curve color="--mist" flip />
 </section>
 
 <style>
-  .about { position: relative; background: var(--sand); padding: 56px 0 120px; }
+  .about { position: relative; padding: 56px 0 70px; }
   .text { padding: 0 var(--gutter); }
   .text p { margin-top: 18px; max-width: 33em; }
   .text .lead { margin-top: 24px; font-size: 1.1875rem; }
-  .photo { margin: 48px 8vw 0 0; }
-  .photo :global(img) { width: 100%; height: auto; border-radius: 0 44% 24px 0 / 0 34% 24px 0; }
+  .photo { position: relative; margin: 48px 8vw 0 0; aspect-ratio: 1086 / 1448; overflow: hidden; border-radius: 0 44% 24px 0 / 0 34% 24px 0; }
+  .photo :global(img), canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .seed { position: absolute; left: 0; top: 0; width: 0; height: 0; }
   @media (min-width: 900px) {
-    .about { display: grid; grid-template-columns: 44vw 1fr; align-items: center; padding: 90px 0 210px; }
+    .about { display: grid; grid-template-columns: 44vw 1fr; align-items: center; padding: 90px 0 110px; }
     .photo { grid-area: 1 / 1; margin: 0; }
     .text { grid-area: 1 / 2; padding-left: clamp(48px, 7vw, 120px); }
     .text .lead { font-size: 1.3125rem; }

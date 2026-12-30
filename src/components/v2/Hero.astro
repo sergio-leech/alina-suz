@@ -3,10 +3,11 @@ import { Picture } from 'astro:assets';
 import painting from '../../../assets/painting/painting-full.webp';
 ---
 <section class="hero" data-hero>
-  <div class="art" data-bloom>
+  <div class="art tinted" data-bloom="image" data-first data-focus="0.42,0.6">
     <Picture src={painting} alt="Картина Аліни: білі бавовняні коробочки на тонких золотавих гілках" formats={['avif']} fallbackFormat="webp"
       widths={[1000, 1500, 2169]} sizes="(min-width: 900px) 100vw, 190vw" quality={76} loading="eager" fetchpriority="high" />
     <canvas aria-hidden="true"></canvas>
+    <i class="seed" data-seed="0:0.2:0.9"></i>
   </div>
   <div class="front">
     <p class="brand"><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M3 32C14 8 58 -6 116 13" /></svg>Alina Suz</p>
@@ -24,10 +25,7 @@ import painting from '../../../assets/painting/painting-full.webp';
   .art { position: absolute; inset: 0 0 auto; height: 66%; mask-image: linear-gradient(to bottom, #000 66%, transparent 99%); }
   .art :global(picture), .art :global(img), canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .art :global(img) { object-fit: cover; object-position: 42% 60%; }
-  /* Поки полотно вантажиться, картинка вже пастельна, тож нічого не блимає */
-  :global(.motion) .art:not(:global(.plain)) :global(img) { filter: sepia(.75) saturate(.55) brightness(1.18) contrast(.8); }
-  canvas { opacity: 0; transition: opacity .6s; }
-  .art:global(.ready) canvas { opacity: 1; }
+  .seed { position: absolute; left: 44%; top: 52%; width: 0; height: 0; }
 
   .front { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 22px var(--gutter) 30px; pointer-events: none; }
   .front a { pointer-events: auto; }

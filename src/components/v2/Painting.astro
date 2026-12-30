@@ -1,12 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
 import painting from '../../../assets/painting/painting-full.webp';
-import Curve from './Curve.astro';
+import Wash from './Wash.astro';
 const alt = 'Картина Аліни: білі бавовняні коробочки на тонких золотавих гілках, сіро-блакитне тло';
 ---
 <section class="painting" id="kartyna">
+  <Wash colors={['#C3D0D4', '#DDB3A0']} />
   <div class="stage">
-    <button class="work" type="button" data-open aria-label="Відкрити картину на весь екран">
+    <button class="work" data-seed="0:flood:0" type="button" data-open aria-label="Відкрити картину на весь екран">
       <Picture src={painting} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[800, 1200, 2169]} sizes="(min-width: 900px) 60vw, 100vw" quality={74} loading="lazy" />
     </button>
     <h2>М’якість теж сила</h2>
@@ -15,7 +16,6 @@ const alt = 'Картина Аліни: білі бавовняні коробо
     <p>Картину намалювала я. Гілочка бавовни для мене про ніжність, турботу і красу простих речей.</p>
     <p>Вона нагадує, що справжня сила може бути м’якою, а гармонія починається з турботи про себе.</p>
   </div>
-  <Curve color="--jacket" />
 </section>
 
 <dialog class="viewer" data-viewer aria-label="Картина на весь екран">
@@ -26,7 +26,8 @@ const alt = 'Картина Аліни: білі бавовняні коробо
 </dialog>
 
 <style>
-  .painting { position: relative; background: var(--mist); padding-bottom: 130px; }
+  .painting { position: relative; padding: 50px 0 90px; }
+  .stage, .text { position: relative; }
   .stage { padding: 56px 0 36px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
   .work { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .work:focus-visible { outline-offset: -6px; }
@@ -45,7 +46,7 @@ const alt = 'Картина Аліни: білі бавовняні коробо
     .stage { flex-direction: row; padding: 100px 0 50px; align-items: center; justify-content: flex-start; gap: 0; }
     .work { width: min(64vw, 104svh); flex: none; }
     h2 { padding: 0 var(--gutter) 0 5vw; }
-    .painting { padding-bottom: 230px; }
+    .painting { padding: 60px 0 150px; }
     .text { grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; font-size: 1.1875rem; }
   }
 </style>

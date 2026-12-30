@@ -5,36 +5,37 @@ import logo from '../../../assets/logos/logo-script-arc.png';
 import stamp from '../../../assets/logos/logo-round-stamp.png';
 import { contact } from '../../data/contact';
 import { steps, questions } from '../../data/texts';
-import Curve from './Curve.astro';
+import Wash from './Wash.astro';
 ---
 <section class="formats" id="formaty">
   <h2>Психолог чи коуч?</h2>
   <div class="kinds">
-    <div class="kind">
+    <Wash colors={['#D2B79C', '#DDB3A0']} fallback={false} />
+    <div class="kind" data-seed="0:0.62:0">
       <h3>Психологічна консультація</h3>
       <p>Коли болить, тривожно або щось повторюється і хочеться зрозуміти чому. Шукаємо причину й внутрішню опору.</p>
     </div>
-    <div class="kind second">
+    <div class="kind second" data-seed="1:0.62:0.7">
       <h3>Коучинг</h3>
       <p>Коли опора є і хочеться рухатися до конкретної мети. Визначаємо цінності, пріоритети та реальні кроки.</p>
     </div>
   </div>
   <p class="unsure">Не знаєте, що обрати? Розберемося на першій зустрічі.</p>
-  <Curve color="--sand" flip />
 </section>
 
 <section class="meeting" id="persha-zustrich">
+  <Wash colors={['#C3D0D4', '#DDB3A0']} fallback={false} />
   <h2>Як проходить перша зустріч</h2>
-  <ol>{steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  <ol>{steps.map(([title, text], i) => <li><b data-seed={`0:0.17:${i * 0.8}`}>{i + 1}</b><h3>{title}</h3><p>{text}</p></li>)}</ol>
 </section>
 
 <section class="questions" id="pytannia">
   <h2>Питання</h2>
   <div>{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
-  <Curve color="--clay" />
 </section>
 
 <section class="booking" id="zapys">
+  <Wash colors={['#DDB3A0', '#E3D2BE']} />
   <div>
     <h2>Перший крок може бути маленьким</h2>
     {contact.url ? (
@@ -46,7 +47,7 @@ import Curve from './Curve.astro';
       <p>Запис ще не відкрито. Контакт з’явиться тут незабаром.</p>
     )}
   </div>
-  <div class="card"><Image src={logo} alt="Alina Suz, psychologist" width={250} densities={[1, 2]} format="png" loading="lazy" /></div>
+  <div class="card" data-seed="0:flood:0"><Image src={logo} alt="Alina Suz, psychologist" width={250} densities={[1, 2]} format="png" loading="lazy" /></div>
 </section>
 
 <footer>
@@ -59,22 +60,34 @@ import Curve from './Curve.astro';
 
 <style>
   section { position: relative; padding-inline: var(--gutter); }
-  .formats { background: var(--jacket); padding-top: 60px; padding-bottom: 130px; }
-  .kinds { margin-top: 36px; display: grid; }
-  .kind { padding: 38px 28px 44px; background: var(--sand); border-radius: 0 90px 0 0; }
-  .kind p { margin-top: 12px; max-width: 30em; }
-  .second { background: var(--clay); border-radius: 0 0 0 90px; }
-  .unsure { margin-top: 30px; }
+  section > :global(*:not(.wash)), .kind { position: relative; }
 
-  .meeting { background: var(--sand); padding-block: 56px 72px; }
-  ol { list-style: none; counter-reset: s; margin-top: 40px; padding: 0; display: grid; gap: 34px; }
-  li { counter-increment: s; position: relative; padding-left: 64px; }
-  li::before { content: counter(s); position: absolute; left: 0; top: -4px; color: var(--terracotta); font: 400 3.25rem/1 var(--display); }
+  .formats { padding-block: 40px 50px; }
+  .formats h2, .unsure { z-index: 1; }
+  .kinds { margin-top: 20px; display: grid; gap: 34px; }
+  .kinds :global(.wash) { inset: -30px calc(var(--gutter) * -1); }
+  .kind { padding: 44px 10px 40px 14px; }
+  .kind p { margin-top: 12px; max-width: 27em; }
+  .unsure { margin-top: 34px; }
+  /* без анімації формати відрізняються спокійними плашками */
+  :global(html:not(.motion)) .kind, .kinds:has(:global(.plain)) .kind { background: var(--jacket); padding-inline: 26px; border-radius: 4px 40px 4px 40px; }
+  :global(html:not(.motion)) .second, .kinds:has(:global(.plain)) .second { background: var(--clay); }
+
+  .meeting { padding-block: 70px 60px; }
+  ol { list-style: none; margin-top: 44px; padding: 0; display: grid; gap: 42px; }
+  li { position: relative; padding-left: 84px; }
+  li b { position: absolute; left: 0; top: -6px; width: 52px; text-align: center; color: var(--terracotta); font: 400 3.25rem/1 var(--display); }
   li p { margin-top: 8px; max-width: 28em; }
 
-  .questions { background: var(--sand); padding-block: 40px 130px; }
+  .questions { padding-block: 50px 60px; }
   .questions > div { margin-top: 26px; }
-  details { border-bottom: 1px solid rgb(51 38 29 / .4); }
+  details { position: relative; margin-inline: -14px; padding-inline: 14px; border-bottom: 1px solid rgb(51 38 29 / .4); }
+  /* відповідь зафарбовується від місця дотику */
+  details::before { content: ''; position: absolute; inset: 0; background: var(--mist); border-radius: 4px 26px 4px 26px; clip-path: circle(0 at var(--x, 90%) var(--y, 34px)); }
+  details[open]::before { clip-path: circle(150% at var(--x, 90%) var(--y, 34px)); }
+  :global(.motion) details[open]::before { animation: soak 1.1s cubic-bezier(.3, .7, .3, 1); }
+  @keyframes soak { from { clip-path: circle(0 at var(--x, 90%) var(--y, 34px)); } }
+  summary, details p { position: relative; }
   summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding: 16px 0; list-style: none; cursor: pointer; font: 400 1.25rem/1.25 var(--display); }
   summary::-webkit-details-marker { display: none; }
   /* Дві лінії розходяться, коли відповідь відкрита */
@@ -82,7 +95,7 @@ import Curve from './Curve.astro';
   details[open] summary::after { height: 24px; }
   details p { padding: 0 44px 26px 0; max-width: 38em; }
 
-  .booking { background: var(--clay); padding-block: 60px 96px; display: grid; gap: 52px; }
+  .booking { padding-block: 110px 120px; display: grid; gap: 52px; }
   .booking h2 { font-size: clamp(2.375rem, 6vw, 5rem); max-width: 9em; }
   .booking p { margin-top: 22px; max-width: 26em; }
   .booking .btn { margin-top: 28px; }
@@ -94,22 +107,24 @@ import Curve from './Curve.astro';
   footer p + p { margin-top: 12px; }
   footer a { display: inline-block; padding: 11px 8px; margin: -11px -8px; font-weight: 600; }
 
+  @media (min-width: 700px) { .kinds { grid-template-columns: 1fr 1fr; gap: 6vw; } }
   @media (min-width: 900px) {
-    .formats { padding-block: 100px 230px; }
-    .kinds { grid-template-columns: 1fr 1fr; margin-top: 60px; }
-    .kind { padding: 64px 5vw 80px 4vw; border-radius: 0 0 0 160px; }
-    .second { margin-top: 70px; border-radius: 0 160px 0 0; }
-    .unsure { font-size: 1.1875rem; }
-    .meeting { padding-block: 60px 100px; }
-    ol { grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
-    li { padding: 84px 0 0; }
+    .formats { padding-block: 60px 70px; }
+    .kinds { grid-template-columns: 1fr 1fr; gap: 6vw; margin-top: 50px; }
+    .kinds :global(.wash) { inset: -110px calc(var(--gutter) * -1) -80px; }
+    .kind { padding: 60px 3vw 70px; }
+    .second { margin-top: 70px; }
+    .unsure { font-size: 1.1875rem; margin-top: 60px; }
+    .meeting { padding-block: 90px 100px; }
+    ol { grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 80px; }
+    li { padding: 104px 0 0; }
     li:nth-child(2) { margin-top: 36px; }
     li:nth-child(3) { margin-top: 72px; }
-    li::before { font-size: 5rem; top: -10px; }
-    .questions { display: grid; grid-template-columns: 4fr 8fr; gap: 40px; padding-block: 60px 250px; }
+    li b { font-size: 5rem; top: -4px; left: 12px; }
+    .questions { display: grid; grid-template-columns: 4fr 8fr; gap: 40px; padding-block: 70px 90px; }
     .questions > div { margin-top: 0; }
     summary { font-size: 1.5rem; min-height: 80px; }
-    .booking { grid-template-columns: 1fr auto; align-items: center; padding-block: 100px 150px; }
+    .booking { grid-template-columns: 1fr auto; align-items: center; padding-block: 170px 190px; }
     .card { padding: 40px 48px; }
     footer { grid-template-columns: auto 1fr; gap: 64px; align-items: center; }
   }
