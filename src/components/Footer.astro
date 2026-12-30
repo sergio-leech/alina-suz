@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logos/logo-script-arc.png';
+---
+<footer>
+  <Image src={logo} alt="Alina Suz, psychologist" width={240} densities={[1, 2]} format="png" loading="lazy" />
+  <div>
+    <p>Аліна Суздальська, психолог і коуч з особистісного росту</p>
+    <p>Сайт не надає екстреної допомоги. Якщо вам загрожує небезпека, телефонуйте <a href="tel:112">112</a>.</p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--cotton); padding: 56px var(--gutter) 64px; display: grid; gap: 32px; }
+  p { max-width: 34em; }
+  p + p { margin-top: 14px; }
+  a { display: inline-block; padding: 11px 8px; margin: -11px -8px; font-weight: 600; }
+  @media (min-width: 900px) { footer { grid-template-columns: 5fr 6fr; gap: 40px; align-items: center; } }
+</style>

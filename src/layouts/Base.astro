@@ -5,9 +5,18 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import monogram from '../../assets/logos/logo-monogram-AS-clean.png';
 
+import painting from '../../assets/painting/painting-full.webp';
+
 const title = 'Аліна Суздальська (Alina Suz): психолог і коуч з особистісного росту';
 const description = 'Аліна Суздальська, психолог і коуч з особистісного росту. Онлайн, українською. Відійти на крок і побачити себе цілою.';
 const icon = await getImage({ src: monogram, width: 96, height: 96, fit: 'cover', format: 'png' });
+const og = await getImage({ src: painting, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+const page = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href;
+const ogImage = new URL(og.src, Astro.site).href;
+const person = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person',
+  name: 'Аліна Суздальська', alternateName: 'Alina Suz', jobTitle: 'Психолог, коуч з особистісного росту', url: page,
+});
 ---
 <!doctype html>
 <html lang="uk">
@@ -18,6 +27,17 @@ const icon = await getImage({ src: monogram, width: 96, height: 96, fit: 'cover'
     <meta name="description" content={description} />
     {/* Прибрати на етапі 6, коли сайт буде готовий */}
     <meta name="robots" content="noindex" />
+    <link rel="canonical" href={page} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:url" content={page} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={person} />
     <meta name="theme-color" content="#C3D0D4" />
     <link rel="icon" type="image/png" href={icon.src} />
     <script is:inline>

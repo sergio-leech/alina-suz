@@ -15,7 +15,7 @@ import portrait from '../../assets/photos/portrait-02-glasses-gallery.webp';
     </div>
     <p class="unsure">Не знаєте, що обрати? Розберемося на першій зустрічі.</p>
   </div>
-  <div class="photo">
+  <div class="photo" data-light>
     <Picture src={portrait} alt="Аліна Суздальська в окулярах і світлому жакеті, на обличчі смуги сонячного світла" formats={['avif']} fallbackFormat="webp"
       widths={[480, 768, 1086]} sizes="(min-width: 900px) 40vw, 84vw" quality={75} loading="lazy" />
   </div>
@@ -30,6 +30,12 @@ import portrait from '../../assets/photos/portrait-02-glasses-gallery.webp';
   .unsure { padding-top: 24px; border-top: 1px solid var(--bark); }
   .photo { margin: 52px 0 0 16vw; }
   .photo :global(img) { width: 100%; height: auto; }
+  .photo { position: relative; overflow: hidden; }
+  /* Світло крізь жалюзі: один повільний прохід */
+  .photo::after { content: ''; position: absolute; inset: -20% -60%; pointer-events: none; opacity: 0; mix-blend-mode: soft-light;
+    background: repeating-linear-gradient(115deg, transparent 0 34px, rgb(255 236 200 / .75) 46px 62px, transparent 74px); }
+  .photo:global(.draw)::after { animation: light 9s ease-in-out; }
+  @keyframes light { from { transform: translateX(-22%); opacity: 0; } 25%, 70% { opacity: .8; } to { transform: translateX(22%); opacity: 0; } }
   @media (min-width: 900px) {
     .formats { display: grid; grid-template-columns: 1fr 40vw; grid-template-rows: auto 1fr; padding-top: 0; }
     h2 { margin-top: 130px; }

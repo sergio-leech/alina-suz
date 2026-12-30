@@ -1,11 +1,13 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Formats from '../components/Formats.astro';
 import Painting from '../components/Painting.astro';
-import logo from '../../assets/logos/logo-script-arc.png';
+import Meeting from '../components/Meeting.astro';
+import Questions from '../components/Questions.astro';
+import Booking from '../components/Booking.astro';
+import Footer from '../components/Footer.astro';
 ---
 <Base>
   <main>
@@ -13,18 +15,12 @@ import logo from '../../assets/logos/logo-script-arc.png';
     <About />
     <Formats />
     <Painting />
-    <section class="soon" id="zapys">
-      <Image src={logo} alt="Alina Suz, psychologist" width={268} densities={[1, 2]} format="png" />
-      <div>
-        <h2>Сайт ще готується</h2>
-        <p>Незабаром тут з’являться контакти для запису.</p>
-      </div>
-    </section>
+    <Meeting />
+    <Questions />
+    <Booking />
   </main>
+  <Footer />
 </Base>
-
-<style>
-  .soon { position: relative; background: var(--cotton); padding: 72px var(--gutter) 88px; display: grid; gap: 40px; }
-  p { margin-top: 14px; }
-  @media (min-width: 900px) { .soon { grid-template-columns: 5fr 6fr; align-items: center; padding-block: 120px; } }
-</style>
+<script>
+  import '../scripts/details';
+</script>

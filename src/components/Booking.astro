@@ -1,0 +1,30 @@
+---
+import { contact } from '../data/contact';
+---
+<section class="booking" id="zapys">
+  <svg class="arc" viewBox="0 0 600 300" aria-hidden="true" data-arc><path pathLength="1" d="M8 292C40 110 190 8 340 12c110 3 200 60 250 150" /></svg>
+  <h2>Перший крок може бути маленьким</h2>
+  {contact.url ? (
+    <>
+    <p>Напишіть мені, і ми оберемо зручний час для знайомства.</p>
+    <a href={contact.url} data-fill>{contact.label}</a>
+    </>
+  ) : (
+    <p>Запис ще не відкрито. Контакт з’явиться тут незабаром.</p>
+  )}
+</section>
+
+<style>
+  .booking { position: relative; overflow: hidden; background: var(--slate); color: var(--cotton); padding: 64px var(--gutter) 96px; }
+  .arc { display: block; width: min(56vw, 340px); margin: 0 0 36px auto; fill: none; stroke: var(--gold-light); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
+  .arc path { stroke-dasharray: 1; }
+  .arc.wait path { stroke-dashoffset: 1; }
+  .arc.draw path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.4, 0, .2, 1); }
+  h2 { position: relative; max-width: 8em; font-size: clamp(2.75rem, 7vw, 6rem); }
+  p { position: relative; margin-top: 26px; max-width: 28em; font-size: 1.1875rem; }
+  a {
+    position: relative; display: inline-flex; align-items: center; min-height: 60px; margin-top: 32px; padding: 0 34px;
+    background-color: var(--cotton); color: var(--bark); font-weight: 600; text-decoration: none; border-radius: 2px; --fill: var(--gold-light);
+  }
+  @media (min-width: 900px) { .booking { padding-block: 170px; } .arc { position: absolute; right: var(--gutter); top: 50%; width: 32vw; margin: 0; transform: translateY(-50%); } }
+</style>

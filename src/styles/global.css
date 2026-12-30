@@ -21,3 +21,5 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--bark); outline-offset: 4px; box-shadow: 0 0 0 4px var(--cotton); }
+@keyframes fill { from { background-size: 0 0; } to { background-size: 260% 900%; } }
+.filling { background-image: radial-gradient(closest-side, var(--fill, var(--bark)) 98%, transparent); background-repeat: no-repeat; background-position: var(--x) var(--y); animation: fill .7s ease-out; }
