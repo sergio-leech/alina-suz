@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import portrait from '../../../assets/photos/portrait-05-bun-black-jacket.webp';
+import portrait from '../../../assets/photos/portrait-02-glasses-gallery.webp';
 import Curve from './Curve.astro';
 ---
 <section class="about" id="pro-mene">
@@ -11,8 +11,8 @@ import Curve from './Curve.astro';
     <p>Тут немає тиску та «правильних відповідей», є ваша історія. Усе, що звучить на зустрічі, лишається між нами.</p>
   </div>
   <div class="photo">
-    <Picture src={portrait} alt="Аліна Суздальська в чорному жакеті сидить за столом, схиливши голову на руку; поруч чашка з написом Alina Suz" formats={['avif']} fallbackFormat="webp"
-      widths={[480, 768, 1254]} sizes="(min-width: 900px) 44vw, 92vw" quality={75} loading="lazy" />
+    <Picture src={portrait} alt="Аліна Суздальська в окулярах і світлому жакеті, на обличчі смуги сонячного світла" formats={['avif']} fallbackFormat="webp"
+      widths={[480, 768, 1086]} sizes="(min-width: 900px) 44vw, 92vw" quality={75} loading="lazy" />
   </div>
   <Curve color="--mist" flip />
 </section>

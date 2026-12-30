@@ -1,61 +1,52 @@
 ---
 import { Picture } from 'astro:assets';
-import portrait from '../../../assets/photos/portrait-02-glasses-gallery.webp';
-import Curve from './Curve.astro';
+import painting from '../../../assets/painting/painting-full.webp';
 ---
 <section class="hero" data-hero>
-  <div class="photo">
-    <Picture src={portrait} alt="Аліна Суздальська в окулярах і світлому жакеті, на обличчі смуги сонячного світла" formats={['avif']} fallbackFormat="webp"
-      widths={[640, 860, 1086]} sizes="(min-width: 900px) 50vw, 160vw" quality={78} loading="eager" fetchpriority="high" />
+  <div class="art" data-bloom>
+    <Picture src={painting} alt="Картина Аліни: білі бавовняні коробочки на тонких золотавих гілках" formats={['avif']} fallbackFormat="webp"
+      widths={[1000, 1500, 2169]} sizes="(min-width: 900px) 100vw, 190vw" quality={76} loading="eager" fetchpriority="high" />
+    <canvas aria-hidden="true"></canvas>
   </div>
-  <div class="light" aria-hidden="true"><i data-light></i></div>
-  <div class="shade" aria-hidden="true"></div>
   <div class="front">
     <p class="brand"><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M3 32C14 8 58 -6 116 13" /></svg>Alina Suz</p>
-    <div>
+    <p class="hint" aria-hidden="true">Торкніться картини</p>
+    <div class="words">
       <h1>Місце, де можна не&nbsp;триматися</h1>
       <p class="who">Аліна Суздальська, психолог і&nbsp;коуч з&nbsp;особистісного росту</p>
       <a class="btn" href="#zapys">Записатися на зустріч</a>
     </div>
   </div>
-  <Curve color="--sand" />
 </section>
 
 <style>
-  .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--coffee); color: var(--cotton); }
-  .photo, .light, .shade { position: absolute; inset: 0; }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 42% 0; }
-  .photo :global(picture) { display: block; height: 100%; }
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; background: var(--sand); }
+  .art { position: absolute; inset: 0 0 auto; height: 66%; mask-image: linear-gradient(to bottom, #000 66%, transparent 99%); }
+  .art :global(picture), .art :global(img), canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .art :global(img) { object-fit: cover; object-position: 42% 60%; }
+  /* Поки полотно вантажиться, картинка вже пастельна, тож нічого не блимає */
+  :global(.motion) .art:not(:global(.plain)) :global(img) { filter: sepia(.75) saturate(.55) brightness(1.18) contrast(.8); }
+  canvas { opacity: 0; transition: opacity .6s; }
+  .art:global(.ready) canvas { opacity: 1; }
 
-  /* Світло крізь жалюзі: м’які косі смуги */
-  .light { overflow: hidden; mix-blend-mode: soft-light; pointer-events: none; }
-  .light i {
-    position: absolute; inset: -30% -60%;
-    background: repeating-linear-gradient(114deg, transparent 0 38px, rgb(255 238 208 / .85) 54px 84px, transparent 100px 112px);
-    mask-image: radial-gradient(60% 60% at 50% 45%, #000 30%, transparent);
-  }
-  :global(.motion) .light i { animation: sun 5s cubic-bezier(.2, .6, .2, 1) both; }
-  @keyframes sun { from { opacity: 0; translate: -14% 0; } to { opacity: 1; translate: 0 0; } }
-
-  .shade { background: linear-gradient(to top, rgb(51 38 29 / .96) 22%, rgb(51 38 29 / .78) 40%, transparent 62%), linear-gradient(to bottom, rgb(51 38 29 / .55), transparent 16%); }
-  .front { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 22px var(--gutter) clamp(76px, 12vw, 120px); }
-  .brand { position: relative; align-self: flex-start; padding-top: 6px; font: 400 1.375rem/1 var(--display); }
-  .brand svg { position: absolute; left: -6px; top: -8px; width: 108px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+  .front { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 22px var(--gutter) 30px; pointer-events: none; }
+  .front a { pointer-events: auto; }
+  .brand { position: relative; align-self: flex-start; padding: 12px 16px 10px; margin: -6px 0 0 -10px; background: var(--sand); border-radius: 4px 22px 22px 22px; font: 400 1.375rem/1 var(--display); }
+  .brand svg { position: absolute; left: 10px; top: 0; width: 108px; height: 28px; fill: none; stroke: var(--terracotta); stroke-width: 1.3; stroke-linecap: round; }
+  /* Підказка є лише тоді, коли полотно справді реагує на дотик */
+  .hint { position: absolute; right: var(--gutter); top: 27px; font-size: .9375rem; opacity: 0; transition: opacity .6s; }
+  .art:global(.ready):not(:global(.touched)) + .front .hint { opacity: 1; }
   h1 { font-size: clamp(2.375rem, 10.6vw, 3.5rem); max-width: 9em; }
-  .who { margin: 14px 0 22px; max-width: 24em; }
+  .who { margin: 12px 0 20px; max-width: 24em; }
 
   @media (min-width: 900px) {
-    .hero { background: linear-gradient(115deg, #EBDDCB, var(--sand) 45%, var(--jacket)); color: var(--coffee); }
-    .photo { left: auto; width: min(50vw, 82svh); }
-    .photo :global(img) { object-position: 45% 20%; border-radius: 0 0 0 46% / 0 0 0 38%; }
-    .shade { display: none; }
-    .light { mix-blend-mode: normal; }
-    .light i { background: repeating-linear-gradient(114deg, transparent 0 60px, rgb(255 246 230 / .42) 82px 128px, transparent 152px 176px); mask-image: radial-gradient(46% 60% at 38% 45%, #000 25%, transparent 85%); }
-    .front { padding-top: 40px; padding-bottom: 19svh; }
-    .front > div { width: 44vw; }
-    .brand { font-size: 1.75rem; }
-    .brand svg { width: 138px; height: 38px; top: -12px; }
-    h1 { font-size: clamp(3.25rem, 5.7vw, 6.25rem); }
+    .art { inset: 0 0 0 30%; height: auto; mask-image: linear-gradient(to right, transparent, #000 34%); }
+    .front { padding: 38px var(--gutter) 13svh; }
+    .brand { font-size: 1.75rem; background: none; }
+    .brand svg { width: 138px; height: 36px; top: -6px; }
+    .hint { top: 42px; }
+    .words { width: 44vw; }
+    h1 { font-size: clamp(3.25rem, 5.9vw, 6.5rem); }
     .who { margin: 26px 0 32px; font-size: 1.1875rem; }
   }
 </style>
